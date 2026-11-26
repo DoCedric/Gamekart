@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KartRoster
   m_EditorClassIdentifier: Assembly-CSharp::KartRoster
   karts:
-  - kartPrefab: {fileID: 4564889877560951081, guid: df7d3fce2714c8e47967de237d50a65f, type: 3}
+  - kartPrefab: {fileID: 4564889877560951081, guid: cb8a6cbc4beec99468ea916f9ed53685, type: 3}
     kartIcon: {fileID: 0}
   - kartPrefab: {fileID: 4564889877560951081, guid: 59bc3d1a589029340a7db05a2950b160, type: 3}
     kartIcon: {fileID: 0}
