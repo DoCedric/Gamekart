@@ -14,7 +14,17 @@ public class KartMotor : MonoBehaviour
     [Tooltip("Used when the ground under the kart has no SurfaceZone. Leave empty for neutral handling.")]
     [SerializeField] SurfaceType defaultSurface;
 
+    [Header("State flags (only read by effects, never change the driving)")]
+    [Tooltip("Below this speed (m/s) the kart counts as Idle, above it as Moving.")]
+    [SerializeField, Min(0f)] float idleSpeedThreshold = 1f;
+    [Tooltip("Above this sideways speed (m/s) the kart counts as Sliding.")]
+    [SerializeField, Min(0f)] float slideSpeedThreshold = 2f;
+
     public float ForwardSpeed { get; private set; } // signed meters per second along the heading
+    public float SidewaysSpeed { get; private set; } // signed meters per second, + = sliding to the kart's right
+
+    /// <summary>What the kart is doing, as combinable flags. Display while the motor is disabled.</summary>
+    public KartState State => enabled ? state : KartState.Display;
     public SurfaceType CurrentSurface { get; private set; }
     public bool IsGrounded => isGrounded;
     public KartTuning Tuning => tuning;
@@ -53,6 +63,7 @@ public class KartMotor : MonoBehaviour
     KartInputSource inputReader;
     KartAimPoint aimPoint;
     bool isGrounded;
+    KartState state = KartState.Display;
     float timeSinceGroundSeen = float.PositiveInfinity;
 
     // Smoothed, so steering and drive don't snap when the kart crosses from one triangle or track piece to the next.
@@ -83,7 +94,26 @@ public class KartMotor : MonoBehaviour
         else
         {
             sphereBody.AddForce(Vector3.down * tuning.extraDownwardAcceleration, ForceMode.Acceleration);
+            SidewaysSpeed = 0f;
         }
+
+        state = ComputeState();
+    }
+
+    KartState ComputeState()
+    {
+        KartState result = isGrounded ? KartState.Grounded : KartState.Airborne;
+
+        if (Mathf.Abs(ForwardSpeed) < idleSpeedThreshold) result |= KartState.Idle;
+        else result |= KartState.Moving;
+
+        if (ForwardSpeed <= -idleSpeedThreshold) result |= KartState.Reversing;
+        if (inputReader.AccelerateInput > 0.05f) result |= KartState.Accelerating;
+        if (inputReader.BrakeReverseInput > 0.05f && ForwardSpeed >= idleSpeedThreshold) result |= KartState.Braking;
+        if (IsBoosting) result |= KartState.Boosting;
+        if (isGrounded && Mathf.Abs(SidewaysSpeed) > slideSpeedThreshold) result |= KartState.Sliding;
+
+        return result;
     }
 
     void LateUpdate()
@@ -164,6 +194,7 @@ public class KartMotor : MonoBehaviour
         Vector3 velocity = sphereBody.linearVelocity;
         float forwardSpeed = Vector3.Dot(velocity, heading);
         float sidewaysSpeed = Vector3.Dot(velocity, rightOfHeading);
+        SidewaysSpeed = sidewaysSpeed; // before grip pulls it back, so it shows how hard the kart is sliding
         Vector3 remainingVelocity = velocity - heading * forwardSpeed - rightOfHeading * sidewaysSpeed;
 
         if (pendingBoostSpeed > 0f)
