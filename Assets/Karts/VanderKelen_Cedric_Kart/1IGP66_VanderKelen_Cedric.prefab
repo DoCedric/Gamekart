@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4687432275685359759
 Transform:
   m_ObjectHideFlags: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
   frontLeftWheel: {fileID: 7887098194644516904}
   frontRightWheel: {fileID: 3643420099899092170}
   rearLeftWheel: {fileID: 7820570154356466503}
-  rearRightWheel: {fileID: 8361890878412995865}
+  rearRightWheel: {fileID: 4540212806922278330}
   wheelRadius: 0.37535185
   maxWheelTurnDegrees: 30
 --- !u!114 &9104045625705319067
@@ -395,6 +395,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: skm_VanderKelenCedric_Kart
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -440,6 +444,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
   m_PrefabInstance: {fileID: 4511212941766787298}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &4540212806922278330 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -9108214433964911272, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
+  m_PrefabInstance: {fileID: 4511212941766787298}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7820570154356466503 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5914127197900628901, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
@@ -448,10 +457,5 @@ Transform:
 --- !u!4 &7887098194644516904 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -3175154002659721014, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
-  m_PrefabInstance: {fileID: 4511212941766787298}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8361890878412995865 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -3850459795181715973, guid: c4a0b3244ac354a4ebfd51bee7d5e468, type: 3}
   m_PrefabInstance: {fileID: 4511212941766787298}
   m_PrefabAsset: {fileID: 0}
