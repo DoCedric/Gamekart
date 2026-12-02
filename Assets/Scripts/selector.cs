@@ -154,9 +154,14 @@ public class selector : MonoBehaviour
         // Split on underscores
         string[] parts = raw.Split('_');
 
-        // Take everything after the second underscore
-        // Example: 2IGP22_D_Lescroart_Xander → ["2IGP22","D","Lescroart","Xander"]
-        string[] nameParts = parts.Skip(2).ToArray();
+        // Skip the class code (first part), and an optional single-letter group part
+        // Example: 2IGP22_D_Lescroart_Xander  → ["2IGP22","D","Lescroart","Xander"] → "Lescroart Xander"
+        // Example: 1IGP66_VanderKelen_Cedric  → ["1IGP66","VanderKelen","Cedric"]   → "VanderKelen Cedric"
+        int skip = 1;
+        if (parts.Length > 2 && parts[1].Length == 1)
+            skip = 2;
+
+        string[] nameParts = parts.Skip(skip).Where(p => p.Length > 0).ToArray();
 
         // Join with spaces
         return string.Join(" ", nameParts);
